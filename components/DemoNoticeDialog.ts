@@ -14,7 +14,7 @@ export class DemoNoticeDialog {
     } catch {
       return;
     }
-    await this.dialog.getByRole('button', { name: /close|ok|got it|dismiss|accept/i }).last().click();
+    await this.dialog.getByRole('button', { name: /close|ok|got it|dismiss|accept|continue/i }).last().click();
     await this.dialog.waitFor({ state: 'hidden' });
   }
 }
