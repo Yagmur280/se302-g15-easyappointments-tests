@@ -4,7 +4,7 @@ import { BookingWizard } from '../pages/BookingWizard';
 
 export const test = base.extend<{ bookingPage: Page; wizard: BookingWizard }>({
   bookingPage: async ({ page }, use) => {
-    // Güvenlik önlemi: randevu kaydetme isteği engellenir.
+   
     await page.route(/booking\/register/, (route) => route.abort());
     await page.goto('./?language=english');
     await new DemoNoticeDialog(page).dismissIfPresent();
@@ -12,7 +12,7 @@ export const test = base.extend<{ bookingPage: Page; wizard: BookingWizard }>({
     await use(page);
   },
 
-  // Elif'in testleri için: açılmış sayfa üzerinde BookingWizard.
+  
   wizard: async ({ bookingPage }, use) => {
     await use(new BookingWizard(bookingPage));
   },

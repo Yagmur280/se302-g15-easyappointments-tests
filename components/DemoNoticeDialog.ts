@@ -7,7 +7,6 @@ export class DemoNoticeDialog {
     this.dialog = page.locator('.modal.show, [role="dialog"]:visible').first();
   }
 
-  /** Uyarı penceresi açılırsa kapatır; açılmazsa devam eder. */
   async dismissIfPresent(): Promise<void> {
     try {
       await this.dialog.waitFor({ state: 'visible', timeout: 5_000 });
